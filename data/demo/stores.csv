@@ -1,0 +1,13 @@
+code,name,region_code,lat,lng,timezone
+DEL-01,Delhi Connaught Place,NORTH,28.6315,77.2167,Asia/Kolkata
+JAI-01,Jaipur MI Road,NORTH,26.9157,75.8094,Asia/Kolkata
+LKO-01,Lucknow Hazratganj,NORTH,26.85,80.9462,Asia/Kolkata
+CHD-01,Chandigarh Sector 17,NORTH,30.7398,76.7827,Asia/Kolkata
+MUM-01,Mumbai Bandra,WEST,19.0596,72.8295,Asia/Kolkata
+PUN-01,Pune FC Road,WEST,18.5236,73.8478,Asia/Kolkata
+AMD-01,Ahmedabad CG Road,WEST,23.03,72.56,Asia/Kolkata
+BLR-01,Bengaluru Indiranagar,SOUTH,12.9784,77.6408,Asia/Kolkata
+CHN-01,Chennai T Nagar,SOUTH,13.0418,80.2341,Asia/Kolkata
+HYD-01,Hyderabad Banjara Hills,SOUTH,17.4126,78.4482,Asia/Kolkata
+COK-01,Kochi MG Road,SOUTH,9.9658,76.2846,Asia/Kolkata
+CBE-01,Coimbatore RS Puram,SOUTH,11.0089,76.9506,Asia/Kolkata

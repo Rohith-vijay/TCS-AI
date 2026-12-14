@@ -1,0 +1,301 @@
+sku,name,category_code,cost_price,selling_price,status
+BEV-001,Swaad Orange Juice 500ml,BEV,54.44,80.00,active
+SNK-001,Kesar Crackers 200g,SNK,50.37,76.00,active
+DRY-001,Royal Paneer 200g,DRY,63.59,92.00,active
+PER-001,Utsav Face Wash 100ml,PER,94.31,133.00,active
+HOM-001,Amrut Toilet Cleaner 500ml,HOM,230.72,308.00,active
+STP-001,Fresh Farm Sunflower Oil 10kg,STP,503.79,645.00,active
+FRZ-001,Royal Ice Cream Tub 1kg,FRZ,43.62,65.00,active
+CNF-001,Swaad Gummies 100g,CNF,13.07,18.00,active
+BEV-002,Swaad Orange Juice 500ml,BEV,17.15,25.00,active
+SNK-002,Amrut Crackers 200g,SNK,42.42,56.00,active
+DRY-002,Kesar Paneer 1kg,DRY,174.98,256.00,active
+PER-002,Amrut Hair Oil 100ml,PER,45.72,69.00,active
+HOM-002,Amrut Toilet Cleaner 1L,HOM,153.96,218.00,active
+STP-002,Green Leaf Sugar 10kg,STP,41.37,57.00,active
+FRZ-002,Royal Kulfi 500g,FRZ,181.29,256.00,active
+CNF-002,Royal Toffee 100g,CNF,4.66,6.00,active
+BEV-003,Sunrise Lemon Soda 2L,BEV,70.26,92.00,active
+SNK-003,Sunrise Nachos 100g,SNK,26.53,40.00,active
+DRY-003,Green Leaf Ghee 200g,DRY,66.05,81.00,active
+PER-003,Desi Body Lotion 200ml,PER,222.93,283.00,active
+HOM-003,Green Leaf Toilet Cleaner 1L,HOM,34.21,46.00,active
+STP-003,Green Leaf Sunflower Oil 5kg,STP,228.70,285.00,active
+FRZ-003,Nova Frozen Paratha 500g,FRZ,285.26,372.00,active
+CNF-003,Swaad Toffee 250g,CNF,76.66,105.00,active
+BEV-004,Green Leaf Water 250ml,BEV,18.71,24.00,active
+SNK-004,Green Leaf Cookies 50g,SNK,21.41,33.00,active
+DRY-004,Swaad Butter 200g,DRY,140.64,200.00,active
+PER-004,Swaad Hair Oil 200ml,PER,40.58,50.00,active
+HOM-004,Swaad Detergent 2kg,HOM,53.39,76.00,active
+STP-004,Desi Poha 5kg,STP,535.20,713.00,active
+FRZ-004,Desi Frozen Paratha 500g,FRZ,,63.00,active
+CNF-004,Green Leaf Sweets Gift Box 100g,CNF,21.50,34.00,active
+BEV-005,Kesar Mango Drink 2L,BEV,33.65,47.00,active
+SNK-005,Nova Masala Peanuts 200g,SNK,6.41,10.00,active
+DRY-005,Nova Milk 500g,DRY,94.71,124.00,active
+PER-005,Swaad Deodorant 400ml,PER,228.36,286.00,active
+HOM-005,Amrut Detergent 500ml,HOM,42.51,57.00,active
+STP-005,Royal Poha 1kg,STP,311.56,495.00,active
+FRZ-005,Utsav Frozen Peas 1kg,FRZ,125.15,159.00,active
+CNF-005,Utsav Gummies 500g,CNF,17.32,27.00,active
+BEV-006,Amrut Water 250ml,BEV,74.92,99.00,active
+SNK-006,Royal Bhujia 100g,SNK,32.04,40.00,active
+DRY-006,Sunrise Lassi 1kg,DRY,42.16,53.00,active
+PER-006,Amrut Hair Oil 100ml,PER,42.71,61.00,active
+HOM-006,Utsav Toilet Cleaner 500ml,HOM,51.83,72.00,active
+STP-006,Utsav Atta 1kg,STP,33.33,42.00,active
+FRZ-006,Amrut Veg Nuggets 1kg,FRZ,,76.00,active
+CNF-006,Swaad Chocolate Bar 250g,CNF,77.98,116.00,active
+BEV-007,Royal Water 250ml,BEV,19.00,25.00,active
+SNK-007,Nova Masala Peanuts 200g,SNK,30.51,40.00,active
+DRY-007,Royal Butter 200g,DRY,21.57,27.00,active
+PER-007,Swaad Shampoo 400ml,PER,86.90,124.00,active
+HOM-007,Green Leaf Floor Cleaner 1L,HOM,235.13,288.00,active
+STP-007,Fresh Farm Atta 10kg,STP,409.17,529.00,active
+FRZ-007,Utsav Frozen Paratha 1kg,FRZ,139.38,189.00,active
+CNF-007,Swaad Gummies 500g,CNF,46.67,64.00,active
+BEV-008,Utsav Coconut Water 2L,BEV,24.77,31.00,active
+SNK-008,Kesar Masala Peanuts 50g,SNK,22.27,34.00,active
+DRY-008,Utsav Lassi 500g,DRY,29.00,38.00,active
+PER-008,Desi Face Wash 100ml,PER,44.49,55.00,active
+HOM-008,Green Leaf Floor Cleaner 1L,HOM,25.94,35.00,active
+STP-008,Swaad Salt 10kg,STP,124.76,192.00,active
+FRZ-008,Kesar Frozen Peas 300g,FRZ,59.99,85.00,active
+CNF-008,Amrut Chocolate Bar 100g,CNF,4.29,6.00,active
+BEV-009,Desi Cola 500ml,BEV,71.22,89.00,active
+SNK-009,Utsav Nachos 200g,SNK,42.87,65.00,active
+DRY-009,Swaad Ghee 1kg,DRY,114.05,160.00,active
+PER-009,Desi Hair Oil 200ml,PER,303.14,408.00,active
+HOM-009,Sunrise Detergent 1L,HOM,46.41,63.00,active
+STP-009,Green Leaf Sugar 5kg,STP,95.07,126.00,active
+FRZ-009,Amrut Frozen Peas 1kg,FRZ,140.08,220.00,active
+CNF-009,Utsav Kaju Katli 250g,CNF,11.71,18.00,active
+BEV-010,Royal Iced Tea 2L,BEV,64.80,85.00,active
+SNK-010,Swaad Cookies 200g,SNK,9.72,15.00,active
+DRY-010,Swaad Milk 500g,DRY,118.86,148.00,active
+PER-010,Fresh Farm Deodorant 400ml,PER,38.27,58.00,active
+HOM-010,Utsav Toilet Cleaner 2kg,HOM,208.49,271.00,active
+STP-010,Utsav Sugar 5kg,STP,42.43,54.00,active
+FRZ-010,Green Leaf Veg Nuggets 1kg,FRZ,118.76,178.00,active
+CNF-010,Royal Toffee 250g,CNF,21.55,34.00,active
+BEV-011,Fresh Farm Cola 500ml,BEV,18.41,25.00,active
+SNK-011,Swaad Crackers 100g,SNK,25.61,40.00,active
+DRY-011,Fresh Farm Paneer 500g,DRY,43.37,55.00,active
+PER-011,Nova Face Wash 200ml,PER,375.38,505.00,active
+HOM-011,Utsav Glass Cleaner 1L,HOM,102.83,142.00,active
+STP-011,Fresh Farm Basmati Rice 10kg,STP,543.48,863.00,active
+FRZ-011,Kesar Kulfi 300g,FRZ,211.41,301.00,active
+CNF-011,Desi Chocolate Bar 100g,CNF,3.27,5.00,active
+BEV-012,Nova Orange Juice 250ml,BEV,28.63,45.00,active
+SNK-012,Nova Bhujia 200g,SNK,8.37,13.00,active
+DRY-012,Sunrise Milk 500g,DRY,193.01,281.00,active
+PER-012,Utsav Body Lotion 400ml,PER,41.52,51.00,active
+HOM-012,Kesar Toilet Cleaner 2kg,HOM,28.70,45.00,active
+STP-012,Desi Basmati Rice 1kg,STP,36.44,45.00,active
+FRZ-012,Utsav Frozen Peas 300g,FRZ,221.54,274.00,active
+CNF-012,Kesar Chocolate Bar 500g,CNF,127.91,188.00,active
+BEV-013,Green Leaf Lemon Soda 250ml,BEV,15.10,21.00,active
+SNK-013,Desi Potato Chips 200g,SNK,29.19,37.00,active
+DRY-013,Sunrise Curd 200g,DRY,27.45,44.00,active
+PER-013,Fresh Farm Shampoo 200ml,PER,37.33,46.00,active
+HOM-013,Green Leaf Detergent 1L,HOM,173.11,221.00,active
+STP-013,Sunrise Sugar 10kg,STP,115.68,167.00,active
+FRZ-013,Amrut Frozen Paratha 500g,FRZ,55.65,79.00,active
+CNF-013,Nova Kaju Katli 500g,CNF,49.79,63.00,active
+BEV-014,Utsav Orange Juice 250ml,BEV,32.52,41.00,active
+SNK-014,Desi Cookies 100g,SNK,13.26,19.00,active
+DRY-014,Desi Paneer 1kg,DRY,57.59,82.00,active
+PER-014,Amrut Toothpaste 200ml,PER,31.91,44.00,active
+HOM-014,Nova Floor Cleaner 1L,HOM,103.56,150.00,active
+STP-014,Fresh Farm Atta 10kg,STP,75.99,107.00,active
+FRZ-014,Royal Frozen Peas 1kg,FRZ,132.51,197.00,active
+CNF-014,Royal Gummies 250g,CNF,131.73,184.00,active
+BEV-015,Royal Energy Drink 500ml,BEV,27.89,35.00,active
+SNK-015,Green Leaf Popcorn 50g,SNK,44.30,58.00,active
+DRY-015,Fresh Farm Paneer 200g,DRY,33.50,41.00,active
+PER-015,Fresh Farm Toothpaste 200ml,PER,321.24,407.00,active
+HOM-015,Royal Dishwash Gel 1L,HOM,26.08,42.00,active
+STP-015,Utsav Salt 10kg,STP,71.29,105.00,active
+FRZ-015,Nova Ice Cream Tub 1kg,FRZ,144.43,202.00,active
+CNF-015,Amrut Kaju Katli 500g,CNF,6.22,10.00,active
+BEV-016,Kesar Water 1L,BEV,65.73,90.00,active
+SNK-016,Desi Popcorn 200g,SNK,8.80,12.00,active
+DRY-016,Nova Curd 200g,DRY,31.63,39.00,active
+PER-016,Utsav Soap 200ml,PER,61.84,88.00,active
+HOM-016,Amrut Dishwash Gel 2kg,HOM,,38.00,active
+STP-016,Kesar Salt 10kg,STP,260.30,322.00,active
+FRZ-016,Kesar Frozen Peas 1kg,FRZ,120.82,167.00,active
+CNF-016,Kesar Toffee 250g,CNF,89.33,140.00,active
+BEV-017,Nova Mango Drink 1L,BEV,65.66,92.00,active
+SNK-017,Green Leaf Banana Chips 200g,SNK,15.96,23.00,active
+DRY-017,Nova Curd 200g,DRY,42.51,67.00,active
+PER-017,Sunrise Shampoo 200ml,PER,,92.00,active
+HOM-017,Royal Toilet Cleaner 2kg,HOM,151.02,217.00,active
+STP-017,Utsav Sunflower Oil 10kg,STP,289.27,428.00,active
+FRZ-017,Green Leaf Frozen Paratha 300g,FRZ,178.48,265.00,active
+CNF-017,Desi Gummies 250g,CNF,27.55,44.00,active
+BEV-018,Kesar Coconut Water 2L,BEV,25.52,34.00,active
+SNK-018,Fresh Farm Cookies 200g,SNK,7.94,11.00,active
+DRY-018,Nova Lassi 200g,DRY,63.48,96.00,active
+PER-018,Green Leaf Face Wash 400ml,PER,114.31,180.00,active
+HOM-018,Sunrise Dishwash Gel 2kg,HOM,26.34,33.00,active
+STP-018,Sunrise Sunflower Oil 10kg,STP,238.71,369.00,active
+FRZ-018,Nova Ice Cream Tub 1kg,FRZ,,274.00,active
+CNF-018,Amrut Gummies 250g,CNF,3.42,5.00,active
+BEV-019,Swaad Water 1L,BEV,31.67,41.00,active
+SNK-019,Swaad Popcorn 200g,SNK,15.96,21.00,active
+DRY-019,Desi Curd 500g,DRY,61.82,79.00,active
+PER-019,Kesar Face Wash 400ml,PER,66.51,101.00,active
+HOM-019,Fresh Farm Floor Cleaner 1L,HOM,48.65,69.00,active
+STP-019,Desi Sugar 10kg,STP,98.00,136.00,active
+FRZ-019,Sunrise Ice Cream Tub 500g,FRZ,97.98,120.00,active
+CNF-019,Amrut Gummies 100g,CNF,44.16,60.00,active
+BEV-020,Royal Iced Tea 2L,BEV,49.33,77.00,active
+SNK-020,Amrut Banana Chips 200g,SNK,14.28,20.00,active
+DRY-020,Swaad Cheese Slices 200g,DRY,106.50,138.00,active
+PER-020,Amrut Toothpaste 400ml,PER,46.56,61.00,active
+HOM-020,Royal Toilet Cleaner 1L,HOM,201.48,278.00,active
+STP-020,Green Leaf Atta 10kg,STP,209.11,327.00,active
+FRZ-020,Desi Veg Nuggets 300g,FRZ,58.60,85.00,active
+CNF-020,Desi Gummies 100g,CNF,30.07,37.00,active
+BEV-021,Amrut Cola 250ml,BEV,19.37,24.00,active
+SNK-021,Amrut Popcorn 50g,SNK,23.48,29.00,active
+DRY-021,Fresh Farm Milk 1kg,DRY,59.17,76.00,active
+PER-021,Swaad Soap 200ml,PER,95.08,116.00,active
+HOM-021,Desi Detergent 500ml,HOM,245.51,340.00,active
+STP-021,Royal Sugar 10kg,STP,99.72,153.00,active
+FRZ-021,Royal Frozen Peas 1kg,FRZ,75.85,111.00,active
+CNF-021,Green Leaf Toffee 500g,CNF,14.59,18.00,active
+BEV-022,Desi Lemon Soda 1L,BEV,,72.00,active
+SNK-022,Sunrise Banana Chips 50g,SNK,8.14,10.00,active
+DRY-022,Green Leaf Curd 200g,DRY,105.29,150.00,active
+PER-022,Royal Soap 400ml,PER,28.54,41.00,active
+HOM-022,Utsav Glass Cleaner 500ml,HOM,167.97,264.00,active
+STP-022,Amrut Poha 10kg,STP,195.90,262.00,active
+FRZ-022,Royal Kulfi 300g,FRZ,85.44,110.00,active
+CNF-022,Swaad Gummies 20g,CNF,13.84,17.00,active
+BEV-023,Fresh Farm Lemon Soda 1L,BEV,14.25,21.00,active
+SNK-023,Fresh Farm Potato Chips 200g,SNK,13.32,19.00,active
+DRY-023,Swaad Cheese Slices 200g,DRY,27.30,38.00,active
+PER-023,Desi Deodorant 100ml,PER,24.86,40.00,active
+HOM-023,Royal Glass Cleaner 500ml,HOM,30.65,43.00,active
+STP-023,Kesar Salt 1kg,STP,65.90,94.00,active
+FRZ-023,Utsav Frozen Paratha 300g,FRZ,147.88,211.00,active
+CNF-023,Sunrise Gummies 100g,CNF,,153.00,active
+BEV-024,Fresh Farm Coconut Water 1L,BEV,28.97,41.00,active
+SNK-024,Fresh Farm Nachos 100g,SNK,55.22,77.00,active
+DRY-024,Nova Butter 500g,DRY,200.30,250.00,active
+PER-024,Green Leaf Soap 400ml,PER,92.44,117.00,active
+HOM-024,Swaad Detergent 2kg,HOM,31.87,50.00,active
+STP-024,Kesar Poha 10kg,STP,111.47,173.00,active
+FRZ-024,Sunrise Kulfi 500g,FRZ,106.15,160.00,active
+CNF-024,Fresh Farm Sweets Gift Box 500g,CNF,5.18,8.00,active
+BEV-025,Sunrise Lemon Soda 500ml,BEV,19.57,24.00,active
+SNK-025,Fresh Farm Popcorn 200g,SNK,14.13,22.00,active
+DRY-025,Nova Cheese Slices 500g,DRY,46.50,63.00,active
+PER-025,Royal Face Wash 200ml,PER,393.45,504.00,active
+HOM-025,Fresh Farm Detergent 500ml,HOM,62.16,91.00,active
+STP-025,Desi Salt 1kg,STP,,782.00,active
+FRZ-025,Nova Frozen Peas 500g,FRZ,249.73,319.00,active
+CNF-025,Amrut Kaju Katli 100g,CNF,25.14,31.00,active
+BEV-026,Amrut Coconut Water 1L,BEV,,112.00,active
+SNK-026,Green Leaf Masala Peanuts 200g,SNK,11.60,18.00,active
+DRY-026,Swaad Lassi 500g,DRY,346.42,430.00,active
+PER-026,Utsav Soap 200ml,PER,72.86,91.00,active
+HOM-026,Green Leaf Floor Cleaner 1L,HOM,130.79,170.00,active
+STP-026,Desi Toor Dal 5kg,STP,382.25,568.00,active
+FRZ-026,Kesar Veg Nuggets 300g,FRZ,80.53,121.00,active
+CNF-026,Fresh Farm Kaju Katli 20g,CNF,127.51,199.00,active
+BEV-027,Desi Energy Drink 1L,BEV,23.59,32.00,active
+SNK-027,Desi Banana Chips 200g,SNK,11.05,17.00,active
+DRY-027,Fresh Farm Curd 200g,DRY,91.38,116.00,active
+PER-027,Amrut Shampoo 400ml,PER,317.40,443.00,active
+HOM-027,Nova Floor Cleaner 2kg,HOM,105.56,133.00,active
+STP-027,Green Leaf Basmati Rice 5kg,STP,488.38,776.00,active
+FRZ-027,Utsav Frozen Peas 300g,FRZ,140.01,172.00,active
+CNF-027,Amrut Chocolate Bar 100g,CNF,126.41,181.00,active
+BEV-028,Royal Iced Tea 1L,BEV,25.51,41.00,active
+SNK-028,Desi Masala Peanuts 100g,SNK,37.10,47.00,active
+DRY-028,Royal Milk 1kg,DRY,44.29,67.00,active
+PER-028,Nova Body Lotion 400ml,PER,237.95,306.00,active
+HOM-028,Amrut Toilet Cleaner 2kg,HOM,64.00,103.00,active
+STP-028,Sunrise Toor Dal 5kg,STP,38.92,49.00,active
+FRZ-028,Green Leaf Frozen Peas 300g,FRZ,150.48,199.00,active
+CNF-028,Utsav Toffee 250g,CNF,21.00,30.00,active
+BEV-029,Royal Mango Drink 1L,BEV,75.28,110.00,active
+SNK-029,Desi Banana Chips 100g,SNK,7.06,11.00,active
+DRY-029,Desi Paneer 500g,DRY,125.45,168.00,active
+PER-029,Utsav Deodorant 200ml,PER,80.45,119.00,active
+HOM-029,Nova Floor Cleaner 500ml,HOM,289.34,385.00,active
+STP-029,Swaad Atta 1kg,STP,125.86,157.00,active
+FRZ-029,Fresh Farm Kulfi 300g,FRZ,156.98,208.00,active
+CNF-029,Sunrise Gummies 500g,CNF,80.92,105.00,active
+BEV-030,Kesar Mango Drink 2L,BEV,19.08,25.00,active
+SNK-030,Desi Crackers 50g,SNK,46.96,66.00,active
+DRY-030,Royal Cheese Slices 1kg,DRY,273.10,393.00,active
+PER-030,Amrut Face Wash 200ml,PER,383.80,562.00,active
+HOM-030,Fresh Farm Glass Cleaner 2kg,HOM,67.27,92.00,active
+STP-030,Swaad Toor Dal 1kg,STP,406.03,571.00,active
+FRZ-030,Kesar Frozen Peas 1kg,FRZ,126.86,199.00,active
+CNF-030,Amrut Gummies 500g,CNF,90.59,135.00,active
+BEV-031,Desi Orange Juice 1L,BEV,60.21,78.00,active
+SNK-031,Green Leaf Masala Peanuts 50g,SNK,12.65,18.00,active
+DRY-031,Swaad Ghee 200g,DRY,36.96,47.00,active
+PER-031,Kesar Face Wash 400ml,PER,64.56,99.00,active
+HOM-031,Swaad Detergent 500ml,HOM,164.37,265.00,active
+STP-031,Nova Basmati Rice 5kg,STP,45.24,65.00,active
+FRZ-031,Swaad Ice Cream Tub 1kg,FRZ,255.48,386.00,active
+CNF-031,Desi Toffee 250g,CNF,126.82,159.00,active
+BEV-032,Desi Orange Juice 1L,BEV,19.44,27.00,active
+SNK-032,Royal Potato Chips 200g,SNK,24.18,39.00,active
+DRY-032,Swaad Ghee 200g,DRY,24.96,33.00,active
+PER-032,Utsav Soap 100ml,PER,86.38,126.00,active
+HOM-032,Swaad Glass Cleaner 2kg,HOM,202.58,275.00,active
+STP-032,Kesar Salt 10kg,STP,297.36,412.00,active
+FRZ-032,Royal Frozen Paratha 1kg,FRZ,62.35,79.00,active
+CNF-032,Sunrise Kaju Katli 20g,CNF,5.74,7.00,active
+BEV-033,Sunrise Cola 500ml,BEV,52.43,80.00,active
+SNK-033,Swaad Potato Chips 200g,SNK,9.18,14.00,active
+DRY-033,Sunrise Milk 500g,DRY,179.54,267.00,active
+PER-033,Nova Soap 200ml,PER,205.67,307.00,active
+HOM-033,Green Leaf Dishwash Gel 1L,HOM,56.25,84.00,active
+STP-033,Amrut Toor Dal 1kg,STP,40.82,52.00,active
+FRZ-033,Swaad Frozen Paratha 1kg,FRZ,88.23,128.00,active
+CNF-033,Desi Chocolate Bar 500g,CNF,14.37,23.00,active
+BEV-034,Swaad Lemon Soda 500ml,BEV,21.34,28.00,active
+SNK-034,Swaad Crackers 100g,SNK,20.94,32.00,active
+DRY-034,Royal Milk 1kg,DRY,19.51,27.00,active
+PER-034,Swaad Soap 400ml,PER,81.18,124.00,active
+HOM-034,Fresh Farm Dishwash Gel 500ml,HOM,67.38,89.00,active
+STP-034,Royal Salt 1kg,STP,269.71,329.00,active
+FRZ-034,Fresh Farm Kulfi 1kg,FRZ,209.92,327.00,active
+CNF-034,Desi Gummies 500g,CNF,25.86,32.00,active
+BEV-035,Green Leaf Lemon Soda 500ml,BEV,44.30,57.00,active
+SNK-035,Swaad Potato Chips 100g,SNK,11.77,15.00,active
+DRY-035,Desi Paneer 500g,DRY,242.68,300.00,active
+PER-035,Nova Deodorant 200ml,PER,63.87,82.00,active
+HOM-035,Swaad Detergent 2kg,HOM,326.74,410.00,active
+STP-035,Desi Atta 10kg,STP,38.81,58.00,active
+FRZ-035,Desi Frozen Paratha 500g,FRZ,120.58,163.00,active
+CNF-035,Sunrise Chocolate Bar 250g,CNF,134.39,204.00,active
+BEV-036,Nova Orange Juice 1L,BEV,71.97,115.00,active
+SNK-036,Green Leaf Popcorn 100g,SNK,18.27,23.00,active
+DRY-036,Utsav Milk 1kg,DRY,30.89,44.00,active
+PER-036,Kesar Face Wash 200ml,PER,83.90,121.00,active
+HOM-036,Fresh Farm Dishwash Gel 2kg,HOM,302.13,414.00,active
+STP-036,Nova Toor Dal 5kg,STP,119.13,168.00,active
+FRZ-036,Sunrise Frozen Peas 500g,FRZ,91.27,116.00,active
+CNF-036,Sunrise Gummies 20g,CNF,16.27,23.00,active
+BEV-037,Royal Energy Drink 2L,BEV,22.42,32.00,active
+SNK-037,Utsav Crackers 200g,SNK,8.16,11.00,active
+DRY-037,Utsav Milk 500g,DRY,90.96,133.00,active
+PER-037,Sunrise Toothpaste 400ml,PER,27.93,43.00,active
+HOM-037,Green Leaf Detergent 1L,HOM,83.68,111.00,active
+STP-037,Fresh Farm Salt 5kg,STP,98.04,128.00,active
+FRZ-037,Desi Veg Nuggets 300g,FRZ,163.63,261.00,active
+CNF-037,Royal Gummies 20g,CNF,99.56,142.00,active
+BEV-038,Desi Cola 500ml,BEV,28.22,39.00,active
+SNK-038,Kesar Crackers 100g,SNK,56.60,77.00,active
+DRY-038,Desi Milk 1kg,DRY,54.81,84.00,active
+PER-038,Fresh Farm Hair Oil 400ml,PER,74.18,91.00,active

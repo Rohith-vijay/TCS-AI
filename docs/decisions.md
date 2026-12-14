@@ -1,0 +1,63 @@
+# Decisions
+
+- P1: GET /health returns 503 (same body shape) when db or redis is not "ok", so platform health checks fail correctly.
+- P1: Error body is {"error": {"code", "message"}} plus optional "details" for validation messages.
+- P1: Single backend/requirements.txt includes pytest + fakeredis so tests run in the api image.
+- P1: Request id taken from X-Request-ID header or generated; echoed back in the response header and every log line.
+- P1: Frontend container runs the Vite dev server for local compose; Render builds the static site with npm run build.
+- P2: docs/spec.md absent; models follow the approved P2 table. Email unique globally; PolicyConfig versioned via scope_key + version (rows immutable).
+- P2: Enums are VARCHAR + CHECK (portable). Models have no ORM relationships yet; flush parents before children.
+- P2: Forecast and ModelRun live in app/analytics/models.py (app/ai must stay Flask-free).
+- P3: Lockout state stored on User (failed_login_count, locked_until). 5th failure and attempts while locked return 423; unknown email and bad password return identical 401.
+- P3: require_roles is explicit; admin is not implied and must be listed.
+- P3: JWT blocklist fails closed: if Redis is unreachable, tokens are treated as revoked (401).
+- P3: /refresh returns a new access token only (no rotation), with claims re-read from the DB.
+- P3: Cross-tenant access to an id returns 404 via tenant.get_or_404; store users limited to assigned stores via Model.__store_column__ (default store_id).
+- P4: Users admin endpoints live in the organizations module (/api/v1/users); accept-invite is in auth.
+- P4: Invites: token is random (urlsafe 32 bytes), only its sha256 is stored, 72h expiry, single use. Invited users are inactive until accepted. The invite link is LOGGED (no email yet): logs contain live tokens until an email provider replaces this.
+- P4: GET /organizations/me and GET /regions are admin-only (task: admin only except GET /stores). GET /stores and GET /stores/{id} are open to all roles, store users see assigned stores only.
+- P4: Deleting a region with stores, or a store with data, returns 409; deactivate stores instead. Cannot demote/deactivate the last active admin (409). Store role requires >= 1 store (422).
+- P4: Role/store changes apply on the next token (access tokens live max 15 min); deactivation blocks login and refresh immediately.
+- P4: Error handler rolls back the DB session on every error response.
+- P5: Products/categories: read = all roles, write = admin + inventory. Money is sent/returned as 2-dp strings ("12.50").
+- P5: Inventory: read = all roles (store users: own stores), write/adjust = admin + inventory. on_hand changes only via POST /inventory/adjustments (PATCH edits reorder_level only); creating a row with on_hand > 0 writes an opening StockMovement.
+- P5: Adjustment = one guarded UPDATE (on_hand + delta >= max(0, reserved)) + StockMovement + AuditLog in one transaction; 409 on insufficient stock. User reasons: receipt | adjustment | transfer (sale/reserve/release are system-only). StockMovement gained note + on_hand_after.
+- P5: Customers: read = admin, marketing, analyst; write = admin; store role has no access. Unknown fields rejected (no name/phone/address); attributes are flat scalars and PII-looking keys are rejected. DELETE is a hard erasure (sales keep rows with customer_id NULL).
+- P5: Deleting a referenced category/product returns 409 (use status=discontinued for products). Category parent cycles rejected (422).
+- P6: Imports live in app/imports (new module); POST returns 202 {job_id}. CSV only, UTF-8, max 50 MB, strict header (unknown/PII columns fail the job). Rejected rows stored in import_rejected_rows (row_number = file line, header = 1).
+- P6: Counts: total, inserted, updated, skipped (unchanged rows or already-imported sales), rejected. Within a file, a repeated key (sku, store+sku, external_ref) is rejected after its first valid occurrence.
+- P6: Sales CSV = one row per line item; lines group into a Sale by (store, external_txn_id), across chunks too. Txns already in the DB are skipped. Naive sold_at is read as UTC. Unknown customer_ref rejects the line.
+- P6: Inventory CSV on_hand is an absolute count; changes write a StockMovement (reason adjustment, ref_type import). Unchanged rows are not touched (updated_at not bumped).
+- P6: SalesDaily day = store-local date. was_out_of_stock = opening on_hand <= 0 or any movement that day left on_hand <= 0 (reconstructed from StockMovement.on_hand_after; reserved not tracked historically). Inventory imports refresh today's rows for changed items.
+- P6: Product cost_price/selling_price are nullable (imports may lack them); /data-quality counts NULL or 0 as missing. Import roles: products/inventory = admin+inventory, customers = admin, sales = admin+analyst.
+- P6: pandas pinned to 3.0.3 (3.1.x DLLs are blocked by Windows Application Control on the dev machine).
+- P7: seed_demo is deterministic for a given --end-date (default yesterday IST); ids are seeded UUIDs. SalesDaily covers 104 weeks; raw Sale/SaleItem only the last 28 days (consistent with SalesDaily, verified by re-importing data/demo/sales.csv into a fresh org). Full history as transactions would be ~2M lines and miss the 2-minute budget.
+- P7: Demand median ~1 unit/day per store-SKU (zero days are kept out of SalesDaily unless stock was 0), ~1.16M SalesDaily rows. Promotions: lift = (1 - discount)^(-elasticity) x noise(0.9-1.1); ground truth in data/demo/promotions_ground_truth.csv. Past promos stored as completed Campaigns with holdout-store control groups.
+- P7: Seed bulk-inserts via DBAPI executemany (SQLite: 256 MB page cache, rows in index order) or COPY (Postgres). Demo logins: <role>@demo-retail.example and admin@other-retail.example / store@other-retail.example, password from DEMO_PASSWORD.
+- Demo: extends P1-P7 (6 roles, Celery/Redis kept). Local quick start: REDIS_URL defaults to memory:// -> in-process fakeredis + Celery task_always_eager, so POST /ai/recommendations/generate and /ai/segments/run still return a run_id (202) but finish inside the request. docker-compose uses real Redis + worker.
+- Demo: ortools pinned to 9.10.4067 (newer wheels are blocked by Windows Application Control on the dev machine); scikit-learn 1.9.1.
+- Demo: Flask side of the AI lives in app/planner (routes/services/tasks); app/ai stays pure (DataFrames/dicts, no Flask).
+- Demo: Recommendation.status = feasibility of the chosen step (feasible|flagged|rejected); one row per candidate: optimizer-selected step, else best non-rejected step, else 5% with its reason codes. STOCK_SHORT is hard when available < expected units, flagged when it only misses the safety buffer. Candidates capped at 400 per run (sorted by objective relevance).
+- Demo: Elasticity is linear, pooled per category over promo episodes (sum promo units / sum 28-day clean baseline); promo rows with gaps <= 3 days form one episode because zero-sale days have no SalesDaily row. Default 1.5 with < 5 episodes.
+- Demo: Campaign states draft -> submitted -> approved|rejected, approved -> completed, draft|submitted -> cancelled; other moves 409. Approve/reject: admin or finance; if any item discount > finance_review_discount_pct (or budget > finance_review_budget) only finance may approve. Approval stage "operations" = non-finance approver. Reserve ceil(expected_units) per item on approve; release on complete/cancel.
+- Demo: Seed org policy finance_review_discount_pct lowered 30 -> 20 so the finance rule is visible with the 5-30% discount steps. Campaigns are not visible to store users.
+- App: policy is edited via PUT /policy (admin, finance) which inserts version+1; the finance threshold may not exceed max discount. GET /users (admin) added for the Users screen.
+- App: GET /ai/forecast (all roles, store users limited to their stores) reuses the latest recommendation run's elasticities; it learns them only when no run exists.
+- App: GET /campaigns/{id}/performance compares actual units in the campaign window (data up to the last sales day) with the estimate pro-rated to elapsed days and with a 28-day pre-period baseline (promo days excluded). No holdout-store comparison yet.
+- App: plain-dict API responses serialise dates as ISO-8601 (custom Flask JSON provider).
+- Upgrade: the request text ended inside Phase 8; Phase 9 defined as hardening/verification (tests, build, docker config, README, run).
+- Upgrade: work committed on branch upgrade/realtime-saas (not main), no push.
+- Upgrade: local Postgres 18 needs a password not available here; verification runs on SQLite, Postgres path covered by docker-compose + dialect-neutral SQL.
+- Upgrade: MUI stays on v9 (already installed and working) instead of downgrading to v6; APIs used are v6-compatible.
+- Upgrade: eventlet is deprecated; Docker API uses gunicorn -k eventlet -w 1 as specified, Windows dev uses Flask-SocketIO threading mode + simple-websocket.
+- Phase 2: Job is the single live-progress record (type, status, progress 0-100, message, ref_type/ref_id to import_jobs or model_runs). Store graph, affinity rules and elasticities are stored as ModelRun.result JSON (with ModelRun.version) instead of extra tables.
+- Phase 2: Forecast rows are weekly (day = first day of the forecast week, horizon_week 1-4, method seasonal_naive|xgboost, units_lower/upper = q0.1/q0.9).
+- Phase 2: Campaign gets required_reviews (["inventory"] always, + "finance" by policy), segment_id, submitted_at, approved_at; approval stage "inventory" added.
+- Phase 3: refresh token only in an httpOnly cookie (path /api/v1/auth, SameSite=Lax, Secure via JWT_COOKIE_SECURE; use SameSite=None+Secure when SPA and API are on different sites). Cookie calls need X-CSRF-TOKEN; the CSRF value is returned in the login/refresh body and kept in localStorage (useless without the cookie). Access token lives only in JS memory; a reload refreshes from the cookie. API clients may still send a refresh token as a Bearer header.
+- Phase 3: Flask-Limiter on register/login/accept-invite (LOGIN_RATE_LIMIT, default 10/min per IP; Redis storage when REDIS_URL is real). A test asserts every /api/v1 route except the public auth endpoints carries @require_roles.
+- Phase 4: a Job shares its id with the ImportJob/ModelRun it tracks, so job_id/run_id already used by the API also drives progress. Import progress = processed rows / newline count (estimate), reported after each 5,000-row chunk commit; SalesDaily refresh reported at 92%.
+- Phase 4: seed default password is demo123 (DEMO_PASSWORD overrides); runnable as `python scripts/seed_demo.py`. Store users only see jobs they started.
+- Phase 5: forecast = one global multi-quantile XGBoost (q0.1/0.5/0.9) + seasonal-naive baseline; per series the method with lower 8-week one-step backtest WAPE wins (demo: 18.8% vs 27.1%). Forecast run is a separate job (~70 s on demo data, nightly-friendly); recommendation runs reuse its stored rows (only the latest run's rows are kept) and fall back to the baseline when no run matches the latest sales day. Recommendation run ~8 s.
+- Phase 5: elasticity = weighted least squares through the origin of ln(promo/baseline units) on -ln(1-d); applied linearly as forecast x (1 + e x d) as specified. Uplift run result is reused by recommendations and the explorer.
+- Phase 5: affinity rules are mined at category level (product baskets are too sparse at support 0.01); store graph edge threshold kept at corr >= 0.7 and distance <= 400 km, so synthetic demo data (shared seasonality) gives a dense graph; communities still follow regions via edge weights.
+- Phase 5: DATE_OUTSIDE_WINDOW is a soft flag (window starts on/before the last sales day or ends past the 4-week forecast); OVER_BUDGET (single option > budget) and OVERLAPPING_CAMPAIGN (approved/scheduled/active overlap) are hard rejects. Optional segment_id drops stores with < 2% of the segment's sales.
