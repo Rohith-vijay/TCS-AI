@@ -40,6 +40,7 @@ Routes stay thin; business logic lives in services.py.
 ## How to work (token budget)
 - Read only the files and spec sections the task names. Do not scan the whole repo.
 - No explanations. Finish with a 3-line note: what changed, how to test, open issues.
-- Edit files in place; never reprint unchanged files.
+- Edit files in place;
+- never reprint unchanged files.
 - Write tests with each feature, run them, stop when the "Done when" checks pass.
 - If the spec is unclear, choose the simplest option and add one line to docs/decisions.md.
