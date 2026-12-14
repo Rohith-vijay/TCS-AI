@@ -1,0 +1,36 @@
+# Decisions
+
+- P1: GET /health returns 503 (same body shape) when db or redis is not "ok", so platform health checks fail correctly.
+- P1: Error body is {"error": {"code", "message"}} plus optional "details" for validation messages.
+- P1: Single backend/requirements.txt includes pytest + fakeredis so tests run in the api image.
+- P1: Request id taken from X-Request-ID header or generated; echoed back in the response header and every log line.
+- P1: Frontend container runs the Vite dev server for local compose; Render builds the static site with npm run build.
+- P2: docs/spec.md absent; models follow the approved P2 table. Email unique globally; PolicyConfig versioned via scope_key + version (rows immutable).
+- P2: Enums are VARCHAR + CHECK (portable). Models have no ORM relationships yet; flush parents before children.
+- P2: Forecast and ModelRun live in app/analytics/models.py (app/ai must stay Flask-free).
+- P3: Lockout state stored on User (failed_login_count, locked_until). 5th failure and attempts while locked return 423; unknown email and bad password return identical 401.
+- P3: require_roles is explicit; admin is not implied and must be listed.
+- P3: JWT blocklist fails closed: if Redis is unreachable, tokens are treated as revoked (401).
+- P3: /refresh returns a new access token only (no rotation), with claims re-read from the DB.
+- P3: Cross-tenant access to an id returns 404 via tenant.get_or_404; store users limited to assigned stores via Model.__store_column__ (default store_id).
+- P4: Users admin endpoints live in the organizations module (/api/v1/users); accept-invite is in auth.
+- P4: Invites: token is random (urlsafe 32 bytes), only its sha256 is stored, 72h expiry, single use. Invited users are inactive until accepted. The invite link is LOGGED (no email yet): logs contain live tokens until an email provider replaces this.
+- P4: GET /organizations/me and GET /regions are admin-only (task: admin only except GET /stores). GET /stores and GET /stores/{id} are open to all roles, store users see assigned stores only.
+- P4: Deleting a region with stores, or a store with data, returns 409; deactivate stores instead. Cannot demote/deactivate the last active admin (409). Store role requires >= 1 store (422).
+- P4: Role/store changes apply on the next token (access tokens live max 15 min); deactivation blocks login and refresh immediately.
+- P4: Error handler rolls back the DB session on every error response.
+- P5: Products/categories: read = all roles, write = admin + inventory. Money is sent/returned as 2-dp strings ("12.50").
+- P5: Inventory: read = all roles (store users: own stores), write/adjust = admin + inventory. on_hand changes only via POST /inventory/adjustments (PATCH edits reorder_level only); creating a row with on_hand > 0 writes an opening StockMovement.
+- P5: Adjustment = one guarded UPDATE (on_hand + delta >= max(0, reserved)) + StockMovement + AuditLog in one transaction; 409 on insufficient stock. User reasons: receipt | adjustment | transfer (sale/reserve/release are system-only). StockMovement gained note + on_hand_after.
+- P5: Customers: read = admin, marketing, analyst; write = admin; store role has no access. Unknown fields rejected (no name/phone/address); attributes are flat scalars and PII-looking keys are rejected. DELETE is a hard erasure (sales keep rows with customer_id NULL).
+- P5: Deleting a referenced category/product returns 409 (use status=discontinued for products). Category parent cycles rejected (422).
+- P6: Imports live in app/imports (new module); POST returns 202 {job_id}. CSV only, UTF-8, max 50 MB, strict header (unknown/PII columns fail the job). Rejected rows stored in import_rejected_rows (row_number = file line, header = 1).
+- P6: Counts: total, inserted, updated, skipped (unchanged rows or already-imported sales), rejected. Within a file, a repeated key (sku, store+sku, external_ref) is rejected after its first valid occurrence.
+- P6: Sales CSV = one row per line item; lines group into a Sale by (store, external_txn_id), across chunks too. Txns already in the DB are skipped. Naive sold_at is read as UTC. Unknown customer_ref rejects the line.
+- P6: Inventory CSV on_hand is an absolute count; changes write a StockMovement (reason adjustment, ref_type import). Unchanged rows are not touched (updated_at not bumped).
+- P6: SalesDaily day = store-local date. was_out_of_stock = opening on_hand <= 0 or any movement that day left on_hand <= 0 (reconstructed from StockMovement.on_hand_after; reserved not tracked historically). Inventory imports refresh today's rows for changed items.
+- P6: Product cost_price/selling_price are nullable (imports may lack them); /data-quality counts NULL or 0 as missing. Import roles: products/inventory = admin+inventory, customers = admin, sales = admin+analyst.
+- P6: pandas pinned to 3.0.3 (3.1.x DLLs are blocked by Windows Application Control on the dev machine).
+- P7: seed_demo is deterministic for a given --end-date (default yesterday IST); ids are seeded UUIDs. SalesDaily covers 104 weeks; raw Sale/SaleItem only the last 28 days (consistent with SalesDaily, verified by re-importing data/demo/sales.csv into a fresh org). Full history as transactions would be ~2M lines and miss the 2-minute budget.
+- P7: Demand median ~1 unit/day per store-SKU (zero days are kept out of SalesDaily unless stock was 0), ~1.16M SalesDaily rows. Promotions: lift = (1 - discount)^(-elasticity) x noise(0.9-1.1); ground truth in data/demo/promotions_ground_truth.csv. Past promos stored as completed Campaigns with holdout-store control groups.
+- P7: Seed bulk-inserts via DBAPI executemany (SQLite: 256 MB page cache, rows in index order) or COPY (Postgres). Demo logins: <role>@demo-retail.example and admin@other-retail.example / store@other-retail.example, password from DEMO_PASSWORD.
